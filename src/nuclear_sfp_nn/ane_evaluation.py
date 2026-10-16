@@ -91,14 +91,33 @@ def bootstrap_metric_intervals(
     return pd.DataFrame(rows)
 
 
-def physics_diagnostics(features: pd.DataFrame, prediction: np.ndarray) -> dict[str, float]:
+def physics_diagnostics(
+    features: pd.DataFrame, prediction: np.ndarray, temperature_tolerance_c: float = 1e-6
+) -> dict[str, float]:
     active, passive, _ = heat_removal_coefficients(features)
     residual = (
         prediction[:, 0]
         - active * (prediction[:, 1] - features["inlet_temp_c"].to_numpy(float))
         - passive * (prediction[:, 1] - features["ambient_temp_c"].to_numpy(float))
     )
-    order_violation = (prediction[:, 2] > prediction[:, 3]) | (prediction[:, 3] > prediction[:, 4])
+    nominal_active = (
+        features["cooling_flow_kg_s"].to_numpy(float)
+        * 4.186
+        * features["heat_exchanger_effectiveness"].to_numpy(float)
+    )
+    initial = (
+        prediction[:, 0]
+        + nominal_active * features["inlet_temp_c"].to_numpy(float)
+        + passive * features["ambient_temp_c"].to_numpy(float)
+    ) / np.maximum(nominal_active + passive, 1e-6)
+    heating = prediction[:, 1] >= initial
+    between_steps = np.where(heating, prediction[:, 2] - prediction[:, 3], prediction[:, 3] - prediction[:, 2])
+    initial_side = np.where(heating, initial - prediction[:, 2], prediction[:, 2] - initial)
+    equilibrium_side = np.where(heating, prediction[:, 3] - prediction[:, 1], prediction[:, 1] - prediction[:, 3])
+    peak_consistency = np.maximum.reduce([initial, prediction[:, 2], prediction[:, 3]]) - prediction[:, 4]
+    order_violation = np.maximum.reduce(
+        [between_steps, initial_side, equilibrium_side, peak_consistency]
+    ) > temperature_tolerance_c
     return {
         "heat_balance_residual_rmse_kw": float(np.sqrt(np.mean(residual**2))),
         "heat_balance_residual_relative_pct": float(

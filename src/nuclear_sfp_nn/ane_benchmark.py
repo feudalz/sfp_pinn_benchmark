@@ -312,8 +312,8 @@ def resplit_benchmark(dataset: pd.DataFrame, random_seed: int) -> pd.DataFrame:
     result = dataset.copy()
     result["design_split"] = result[SPLIT_COLUMN]
     rng = np.random.default_rng(random_seed)
-    iid_indices = result.index[~result["design_split"].str.startswith("domain_")].to_numpy()
-    domain_indices = result.index[result["design_split"].str.startswith("domain_")].to_numpy()
+    iid_indices = result.index[~result["design_split"].str.startswith("domain_")].to_numpy(copy=True)
+    domain_indices = result.index[result["design_split"].str.startswith("domain_")].to_numpy(copy=True)
     rng.shuffle(iid_indices)
     rng.shuffle(domain_indices)
 

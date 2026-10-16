@@ -1,0 +1,77 @@
+{
+  "mlp_ensemble": {
+    "ensemble_size": 5,
+    "hidden_layer_sizes": [
+      128,
+      64
+    ],
+    "max_epochs": 300,
+    "batch_size": 256,
+    "patience": 35,
+    "learning_rate": 0.001,
+    "heat_balance_weight": 0.05,
+    "order_weight": 0.02,
+    "monotonic_weight": 0.02,
+    "device": "auto"
+  },
+  "physics_feature_mlp": {
+    "ensemble_size": 5,
+    "hidden_layer_sizes": [
+      128,
+      64
+    ],
+    "max_epochs": 300,
+    "batch_size": 256,
+    "patience": 35,
+    "learning_rate": 0.001,
+    "heat_balance_weight": 0.05,
+    "order_weight": 0.02,
+    "monotonic_weight": 0.02,
+    "device": "auto"
+  },
+  "pinn_mlp": {
+    "ensemble_size": 5,
+    "hidden_layer_sizes": [
+      96,
+      48
+    ],
+    "max_epochs": 300,
+    "batch_size": 256,
+    "patience": 35,
+    "learning_rate": 0.001,
+    "heat_balance_weight": 0.01,
+    "order_weight": 0.02,
+    "monotonic_weight": 0.02,
+    "device": "auto"
+  },
+  "decay_residual_hybrid": {
+    "ensemble_size": 5,
+    "hidden_layer_sizes": [
+      128,
+      64
+    ],
+    "max_epochs": 300,
+    "batch_size": 256,
+    "patience": 35,
+    "learning_rate": 0.001,
+    "heat_balance_weight": 0.05,
+    "order_weight": 0.02,
+    "monotonic_weight": 0.02,
+    "device": "auto"
+  },
+  "pinn_decay_residual_hybrid": {
+    "ensemble_size": 5,
+    "hidden_layer_sizes": [
+      96,
+      48
+    ],
+    "max_epochs": 300,
+    "batch_size": 256,
+    "patience": 35,
+    "learning_rate": 0.001,
+    "heat_balance_weight": 0.01,
+    "order_weight": 0.02,
+    "monotonic_weight": 0.02,
+    "device": "auto"
+  }
+}

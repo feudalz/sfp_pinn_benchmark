@@ -57,7 +57,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--training-config",
         type=Path,
-        default=Path("artifacts/ane_v2/hyperparameter_screen/selected_configs_by_model.json"),
+        default=Path(__file__).resolve().parents[1] / "configs" / "reported_model_configs.json",
     )
     parser.add_argument("--skip-existing", action="store_true")
     return parser.parse_args()
@@ -167,9 +167,9 @@ def _thermal_consistency_table(dataset: pd.DataFrame, output_dir: Path) -> None:
             "interpretation": "The benchmark spans temperatures below and above the cited design limit while remaining subcooled.",
         },
         {
-            "source": "U.S. NRC NUREG-1738 (2001), Appendix 1.A",
-            "published_quantity": "Representative PWR boiloff time at two years decay",
-            "published_value": "337 h",
+            "source": "U.S. NRC NUREG-1738 (2001), Table 2.1",
+            "published_quantity": "PWR heat-up and boiloff to three feet above fuel after two years decay, 60 GWd/MTU",
+            "published_value": "272 h",
             "benchmark_envelope": "0-48 h subcooled transient",
             "interpretation": "Boiloff is outside the declared model domain and is not extrapolated from the 48 h surrogate.",
         },
